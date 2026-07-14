@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>deinetasche.de — Taschen für den Alltag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#131313;
+    --paper:#f7f5f1;
+    --paper-soft:#efece5;
+    --cobalt:#3324e0;
+    --cobalt-deep:#241a9e;
+    --line: rgba(19,19,19,0.14);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-weight:400;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    letter-spacing:-0.02em;
+    margin:0;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{display:block; max-width:100%;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 32px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--cobalt);
+  }
+  :focus-visible{outline:2px solid var(--cobalt); outline-offset:3px;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,245,241,0.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 32px; max-width:1240px; margin:0 auto;
+  }
+  .logo{font-family:'Space Grotesk', sans-serif; font-size:20px; font-weight:700; letter-spacing:-0.02em;}
+  .logo .dot{color:var(--cobalt);}
+  .nav-links{display:flex; gap:34px; align-items:center;}
+  .nav-links a{font-size:14.5px; font-weight:500; position:relative; padding:4px 0;}
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:-2px; width:0; height:2px;
+    background:var(--cobalt); transition:width 0.25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Inter', sans-serif; font-size:14px; font-weight:600;
+    padding:13px 24px; background:var(--ink); color:var(--paper);
+    border-radius:100px; border:1px solid var(--ink); cursor:pointer;
+    transition:background 0.2s ease, transform 0.15s ease;
+  }
+  .btn:hover{background:var(--cobalt); border-color:var(--cobalt); transform:translateY(-1px);}
+  .btn.outline{background:transparent; color:var(--ink);}
+  .btn.outline:hover{background:var(--ink); color:var(--paper);}
+
+  /* ---------- MARQUEE (signature element) ---------- */
+  .marquee{
+    background:var(--cobalt); color:var(--paper);
+    overflow:hidden; white-space:nowrap; padding:14px 0;
+    border-bottom:1px solid rgba(19,19,19,0.08);
+  }
+  .marquee-track{
+    display:inline-flex; gap:48px;
+    animation:scroll 22s linear infinite;
+  }
+  .marquee-track span{
+    font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:15px;
+    letter-spacing:0.01em; display:inline-flex; align-items:center; gap:48px;
+  }
+  .marquee-track span::after{content:"✦"; opacity:0.6; margin-left:48px;}
+  @keyframes scroll{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track{animation:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{padding:72px 0 40px;}
+  .hero-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;}
+  .hero h1{font-size:clamp(42px,5.6vw,74px); line-height:1.0; color:var(--ink);}
+  .hero h1 .accent{color:var(--cobalt);}
+  .hero p.lead{max-width:420px; margin-top:22px; font-size:17px; color:#4a4a4a;}
+  .hero-cta{display:flex; gap:14px; margin-top:32px;}
+  .hero-visual{position:relative;}
+  .hero-visual .frame{
+    border-radius:var(--radius); overflow:hidden; aspect-ratio:4/5;
+    background:var(--paper-soft);
+  }
+  .hero-visual img{width:100%; height:100%; object-fit:cover;}
+  .sticker{
+    position:absolute; bottom:-26px; left:-26px;
+    width:128px; height:128px; border-radius:50%;
+    background:var(--ink); color:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    text-align:center; transform:rotate(-8deg);
+    box-shadow:0 12px 24px rgba(19,19,19,0.25);
+    font-family:'Space Grotesk', sans-serif;
+  }
+  .sticker .big{font-size:28px; font-weight:700; line-height:1; color:var(--cobalt-deep) ;}
+  .sticker .big{color:#8ea1ff;}
+  .sticker .small{font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; margin-top:2px;}
+
+  /* ---------- PROMO STRIP ---------- */
+  .promo{background:var(--ink); color:var(--paper); padding:20px 0;}
+  .promo .wrap{display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; text-align:center;}
+  .promo strong{font-family:'Space Grotesk', sans-serif; font-size:19px; font-weight:600;}
+  .promo .code{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px;
+    border:1px dashed #8ea1ff; color:#8ea1ff; padding:6px 14px;
+    border-radius:100px; letter-spacing:0.06em;
+  }
+
+  /* ---------- SECTION HEADS ---------- */
+  section{padding:88px 0;}
+  .section-head{
+    display:flex; align-items:flex-end; justify-content:space-between;
+    gap:24px; margin-bottom:44px; flex-wrap:wrap;
+  }
+  .section-head h2{font-size:clamp(28px,3.2vw,40px);}
+  .section-head .eyebrow{margin-bottom:8px; display:block;}
+
+  /* ---------- FILTERS ---------- */
+  .filters{display:flex; gap:10px; flex-wrap:wrap;}
+  .filter-btn{
+    font-family:'Inter'; font-size:13.5px; font-weight:600;
+    padding:9px 18px; border-radius:100px; border:1px solid var(--line);
+    background:transparent; cursor:pointer; transition:all 0.15s ease;
+  }
+  .filter-btn:hover{border-color:var(--ink);}
+  .filter-btn.active{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+
+  /* ---------- PRODUCTS ---------- */
+  .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+  .card{display:flex; flex-direction:column; gap:14px; transition:opacity 0.2s ease;}
+  .card.hidden{display:none;}
+  .card .photo{
+    position:relative; border-radius:var(--radius); overflow:hidden;
+    aspect-ratio:4/5; background:var(--paper-soft);
+  }
+  .card .photo img{
+    width:100%; height:100%; object-fit:cover;
+    transition:transform 0.5s cubic-bezier(.2,.8,.2,1);
+  }
+  .card:hover .photo img{transform:scale(1.06);}
+  .card .tag-label{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--cobalt);}
+  .card h3{font-size:19px; font-weight:600;}
+  .card .desc{font-size:13.5px; color:#5a5a5a;}
+  .price-row{display:flex; align-items:center; justify-content:space-between; margin-top:4px;}
+  .price{font-family:'IBM Plex Mono', monospace; font-size:15px; font-weight:500;}
+  .add-btn{
+    font-size:12.5px; font-weight:600; padding:9px 16px;
+    border:1px solid var(--ink); border-radius:100px; background:transparent;
+    transition:all 0.15s ease;
+  }
+  .add-btn:hover{background:var(--ink); color:var(--paper);}
+
+  /* ---------- FEATURE STRIP ---------- */
+  .features{background:var(--paper-soft);}
+  .feature-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;}
+  .feature-photo{border-radius:var(--radius); overflow:hidden; aspect-ratio:16/10;}
+  .feature-photo img{width:100%; height:100%; object-fit:cover;}
+  .feature-list{display:flex; flex-direction:column; gap:26px; margin-top:28px;}
+  .feature-item{display:flex; gap:16px;}
+  .feature-item .mark{
+    width:34px; height:34px; border-radius:50%; background:var(--cobalt); color:#fff;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    font-family:'Space Grotesk'; font-weight:700; font-size:15px;
+  }
+  .feature-item h3{font-size:17px; font-weight:600;}
+  .feature-item p{font-size:14px; color:#5a5a5a; margin-top:4px;}
+
+  /* ---------- QUOTE ---------- */
+  .quote-section{text-align:center;}
+  .quote-section blockquote{
+    font-family:'Space Grotesk', sans-serif; font-weight:500;
+    font-size:clamp(24px,2.8vw,34px); max-width:760px; margin:0 auto; color:var(--ink); line-height:1.3;
+  }
+  .quote-section cite{
+    display:block; margin-top:20px; font-style:normal; font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px; letter-spacing:0.05em; text-transform:uppercase; color:var(--cobalt);
+  }
+
+  /* ---------- CTA BLOCK ---------- */
+  .cta-block{
+    background:var(--ink); color:var(--paper); border-radius:24px;
+    padding:64px 48px; display:flex; align-items:center; justify-content:space-between;
+    gap:32px; flex-wrap:wrap;
+  }
+  .cta-block h2{color:var(--paper); font-size:clamp(28px,3.4vw,40px); max-width:480px;}
+  .newsletter-form{display:flex; border-bottom:2px solid #444; min-width:320px; padding-bottom:6px;}
+  .newsletter-form input{
+    flex:1; background:transparent; border:none; padding:8px 4px; color:var(--paper); font-size:16px;
+  }
+  .newsletter-form input::placeholder{color:#8a8a8a;}
+  .newsletter-form button{
+    background:none; border:none; color:#8ea1ff; font-weight:600; cursor:pointer; font-size:14px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:70px 0 30px;}
+  .footer-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:40px; padding-bottom:44px; border-bottom:1px solid var(--line);}
+  .footer-grid h4{font-family:'Space Grotesk'; font-size:15px; font-weight:600; margin-bottom:16px;}
+  .footer-grid p{font-size:14px; color:#5a5a5a; max-width:240px;}
+  .footer-grid ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px;}
+  .footer-grid a{font-size:14px; color:#5a5a5a;}
+  .footer-grid a:hover{color:var(--cobalt);}
+  .bottom-bar{display:flex; justify-content:space-between; align-items:center; padding-top:22px; font-size:12.5px; color:#8a8a8a;}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{order:-1;}
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .feature-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr; gap:32px;}
+    .nav-links{display:none;}
+    .cta-block{flex-direction:column; align-items:flex-start;}
+  }
+  @media (max-width:520px){
+    .grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .promo .wrap{flex-direction:column; gap:10px;}
+    .sticker{width:104px; height:104px; left:-14px; bottom:-18px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#" class="logo">deinetasche<span class="dot">.</span></a>
+    <nav class="nav-links">
+      <a href="#kollektion">Kollektion</a>
+      <a href="#handwerk">Material</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="#kollektion" class="btn">Jetzt shoppen</a>
+  </div>
+</header>
+
+<div class="marquee">
+  <div class="wrap">
+    <div class="marquee-track">
+      <span>2 Taschen kaufen — 30% Rabatt sichern</span>
+      <span>Code ZWEIFACH30 im Warenkorb</span>
+      <span>2 Taschen kaufen — 30% Rabatt sichern</span>
+      <span>Code ZWEIFACH30 im Warenkorb</span>
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Neue Kollektion — Frühjahr</p>
+        <h1>Taschen für<br>den <span class="accent">echten</span><br>Alltag.</h1>
+        <p class="lead">Klare Formen, echtes Leder und Details, die auch nach Jahren noch halten. Vier Modelle, ein Versprechen: keine Kompromisse.</p>
+        <div class="hero-cta">
+          <a href="#kollektion" class="btn">Kollektion ansehen</a>
+          <a href="#promo" class="btn outline">Rabatt sichern</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="frame">
+          <img src="https://images.unsplash.com/photo-1765114470103-b68286cf9c6d?w=900&q=80&auto=format&fit=crop" alt="Frau in weißem Cardigan trägt eine braune Ledertasche" loading="eager">
+        </div>
+        <div class="sticker">
+          <div>
+            <div class="big">-30%</div>
+            <div class="small">ab 2 Taschen</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="promo" id="promo">
+  <div class="wrap">
+    <strong>Kaufe 2 Taschen &amp; erhalte 30% Rabatt</strong>
+    <span class="code">CODE: ZWEIFACH30</span>
+  </div>
+</div>
+
+<section id="kollektion">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Kollektion</span>
+        <h2>Designs für jeden Anlass</h2>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="alle">Alle</button>
+        <button class="filter-btn" data-filter="business">Business</button>
+        <button class="filter-btn" data-filter="shopper">Shopper</button>
+        <button class="filter-btn" data-filter="rucksack">Rucksack</button>
+        <button class="filter-btn" data-filter="schulter">Schulter</button>
+        <button class="filter-btn" data-filter="bucket">Bucket</button>
+        <button class="filter-btn" data-filter="mini">Mini &amp; Clutch</button>
+      </div>
+    </div>
+
+    <div class="grid" id="product-grid">
+
+      <div class="card" data-category="business">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1473188588951-666fce8e7c68?w=700&q=80&auto=format&fit=crop" alt="Strukturierte Business-Satchel-Tasche aus braunem Leder" loading="lazy">
+        </div>
+        <p class="tag-label">Business</p>
+        <h3>Business Satchel</h3>
+        <p class="desc">Feste Form, Fach für Laptop &amp; Unterlagen — der verlässliche Begleiter fürs Büro.</p>
+        <div class="price-row">
+          <span class="price">219 €</span>
+          <button class="add-btn">In den Korb</button>
+        </div>
+      </div>
+
+      <div class="card" data-category="rucksack">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1603504567672-bc39a18c3371?w=700&q=80&auto=format&fit=crop" alt="Rucksack aus braunem Leder" loading="lazy">
+        </div>
+        <p class="tag-label">Rucksack</p>
+        <h3>City Rucksack</h3>
+        <p class="desc">Beide Hände frei, gepolsterte Träger — praktisch für Pendeln und Alltag.</p>
+        <div class="price-row">
+          <span class="price">169 €</span>
+          <button class="add-btn">In den Korb</button>
+        </div>
+      </div>
+
+      <div class="card" data-category="shopper">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1751242864911-1461a0b3a2aa?w=700&q=80&auto=format&fit=crop" alt="Schwarze Shopper-Tasche aus Leder" loading="lazy">
+        </div>
+        <p class="tag-label">Shopper</p>
+        <h3>Shopper Alltag</h3>
+        <p class="desc">Großzügiges Volumen für Laptop, Ordner und Einkauf in einer Tasche.</p>
+        <div class="price-row">
+          <span class="price">179 €</span>
+          <button class="add-btn">In den Korb</button>
+        </div>
+      </div>
+
+      <div class="card" data-category="shopper">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1760624295064-2de890f64524?w=700&q=80&auto=format&fit=crop" alt="Petrolfarbener Shopper aus Leder" loading="lazy">
+        </div>
+        <p class="tag-label">Shopper</p>
+        <h3>Shopper Petrol</h3>
+        <p class="desc">Kräftige Farbe, weiches Leder, mit praktischen Innentaschen.</p>
+        <div class="price-row">
+          <span class="price">195 €</span>
+          <button class="add-btn">In den Korb</button>
+        </div>
+      </div>
+
+      <div class="card" data-category="schulter">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1594223274512-ad4803739b7c?w=700&q=80&auto=format&fit=crop" alt="Blaue Hobo-Tasche aus weichem Leder" loading="lazy">
+        </div>
+        <p class="tag-label">Schulter</p>
+        <h3>Hobo Bag Blau</h3>
+        <p class="desc">Weiche, entspannte Form, locker über die Schulter — vielseitig kombinierbar.</p>
+        <div class="price-row">
+          <span class="price">159 €</span>
+          <button class="add-btn">In den Korb</button>
+        </div>
+      </div>
+
+      <div class="card" data-category="bucket">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1562176603-b64adfb882fd?w=700&q=80&auto=format&fit=crop" alt="Bucket Bags aus Leder in mehreren Farben" loading="lazy">
+        </div>
+        <p class="tag-label">Bucket</p>
+        <h3>Bucket Bag Terra</h3>
+        <p class="desc">Kordelzug, offener Innenraum — schnell rein, schnell raus, ideal für unterwegs.</p>
+        <div class="price-row">
+          <span class="price">149 €</span>
+          <button class="add-btn">In den Korb</button>
+        </div>
+      </div>
+
+      <div class="card" data-category="mini">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1544511196-1646449a253b?w=700&q=80&auto=format&fit=crop" alt="Kleine Crossbody-Taschen aus Leder in drei Farben" loading="lazy">
+        </div>
+        <p class="tag-label">Mini</p>
+        <h3>Mini Crossbody</h3>
+        <p class="desc">Platz für Handy, Karten und Schlüssel — leicht, kompakt, hands-free.</p>
+        <div class="price-row">
+          <span class="price">99 €</span>
+          <button class="add-btn">In den Korb</button>
+        </div>
+      </div>
+
+      <div class="card" data-category="mini">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1758542988969-39a10168b2ce?w=700&q=80&auto=format&fit=crop" alt="Runde Clutch aus schwarzem Leder" loading="lazy">
+        </div>
+        <p class="tag-label">Clutch</p>
+        <h3>Clutch Noir</h3>
+        <p class="desc">Schlicht für den Abend, mit Kette zum Umhängen.</p>
+        <div class="price-row">
+          <span class="price">109 €</span>
+          <button class="add-btn">In den Korb</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="features" id="handwerk">
+  <div class="wrap">
+    <div class="feature-grid">
+      <div>
+        <div class="feature-photo">
+          <img src="https://images.unsplash.com/photo-1575671153502-a417e2ddd259?w=1000&q=80&auto=format&fit=crop" alt="Verschiedene Ledertaschen in einem Regal" loading="lazy">
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Material &amp; Verarbeitung</span>
+        <h2 style="margin-top:10px; font-size:clamp(26px,3vw,36px);">Was jede Tasche mitbringt</h2>
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="mark">1</div>
+            <div>
+              <h3>Pflanzlich gegerbtes Leder</h3>
+              <p>Ohne Chrom, aus europäischer Gerberei. Wird mit der Zeit dunkler und schöner.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="mark">2</div>
+            <div>
+              <h3>Handgenähte Nähte</h3>
+              <p>Sichtbar und absichtlich — deutlich haltbarer als Maschinennaht.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="mark">3</div>
+            <div>
+              <h3>Kleine Losgrößen</h3>
+              <p>Keine Massenproduktion, keine Lagerware von der Stange.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote-section">
+  <div class="wrap">
+    <blockquote>„Meine Shopper habe ich seit drei Jahren täglich dabei. Sie sieht besser aus als am ersten Tag.“</blockquote>
+    <cite>— Julia, Köln</cite>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta-block">
+      <h2>10% auf deine erste Bestellung — direkt in dein Postfach.</h2>
+      <form class="newsletter-form" onsubmit="return false;">
+        <input type="email" placeholder="Deine E-Mail" aria-label="E-Mail für Newsletter">
+        <button type="submit">Anmelden →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer id="kontakt">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="logo">deinetasche<span class="dot">.</span></a>
+        <p style="margin-top:14px;">Taschen aus echtem Leder, entworfen und verpackt in Köln.</p>
+      </div>
+      <div>
+        <h4>Kollektion</h4>
+        <ul>
+          <li><a href="#kollektion">Business</a></li>
+          <li><a href="#kollektion">Shopper</a></li>
+          <li><a href="#kollektion">Rucksack</a></li>
+          <li><a href="#kollektion">Schulter</a></li>
+          <li><a href="#kollektion">Bucket &amp; Mini</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Service</h4>
+        <ul>
+          <li><a href="#">Versand &amp; Rückgabe</a></li>
+          <li><a href="#">Größenberatung</a></li>
+          <li><a href="#promo">Rabattaktion</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li><a href="mailto:hallo@deinetasche.de">hallo@deinetasche.de</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Pinterest</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <span>© 2026 deinetasche.de</span>
+      <span>Impressum · Datenschutz</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('#product-grid .card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      cards.forEach(card => {
+        if(filter === 'alle' || card.dataset.category === filter){
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
